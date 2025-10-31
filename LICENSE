@@ -187,6 +187,7 @@
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
+   Copyright 2025 Vessels Publishing LLC
    Copyright 2025 Convex, Inc.
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -200,3 +201,6 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+   
+   This work is a derivative of Chef by Convex, Inc., which is also licensed
+   under the Apache License, Version 2.0.

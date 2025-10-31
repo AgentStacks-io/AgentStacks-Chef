@@ -22,23 +22,23 @@ import { classNames } from '~/utils/classNames';
 import type { ConvexToolInvocation } from '~/lib/common/types';
 import { getTerminalTheme } from '~/components/workbench/terminal/theme';
 import { FitAddon } from '@xterm/addon-fit';
-import { viewParameters } from 'chef-agent/tools/view';
+import { viewParameters } from 'agentstacks-agent/tools/view';
 import { getHighlighter } from 'shiki';
 import { themeStore } from '~/lib/stores/theme';
 import { getLanguageFromExtension } from '~/utils/getLanguageFromExtension';
-import { path } from 'chef-agent/utils/path';
-import { editToolParameters } from 'chef-agent/tools/edit';
-import { npmInstallToolParameters } from 'chef-agent/tools/npmInstall';
-import { loggingSafeParse } from 'chef-agent/utils/zodUtil';
-import { deployToolParameters } from 'chef-agent/tools/deploy';
+import { path } from 'agentstacks-agent/utils/path';
+import { editToolParameters } from 'agentstacks-agent/tools/edit';
+import { npmInstallToolParameters } from 'agentstacks-agent/tools/npmInstall';
+import { loggingSafeParse } from 'agentstacks-agent/utils/zodUtil';
+import { deployToolParameters } from 'agentstacks-agent/tools/deploy';
 import type { ZodError } from 'zod';
 import { Spinner } from '@ui/Spinner';
 import { FolderIcon } from '@heroicons/react/24/outline';
 import { outputLabels } from '~/lib/runtime/deployToolOutputLabels';
-import { getRelativePath } from 'chef-agent/utils/workDir';
-import { lookupDocsParameters } from 'chef-agent/tools/lookupDocs';
+import { getRelativePath } from 'agentstacks-agent/utils/workDir';
+import { lookupDocsParameters } from 'agentstacks-agent/tools/lookupDocs';
 import { Markdown } from '~/components/chat/Markdown';
-import { addEnvironmentVariablesParameters } from 'chef-agent/tools/addEnvironmentVariables';
+import { addEnvironmentVariablesParameters } from 'agentstacks-agent/tools/addEnvironmentVariables';
 import { openDashboardToPath } from '~/lib/stores/dashboardPath';
 
 export const ToolCall = memo(function ToolCall({ partId, toolCallId }: { partId: PartId; toolCallId: string }) {
@@ -236,8 +236,9 @@ const Terminal = memo(
       terminal.options.disableStdin = true;
     }, [theme]);
 
-    useImperativeHandle(ref, () => {
-      return {
+    useImperativeHandle(
+      ref,
+      () => ({
         reloadStyles: () => {
           const terminal = terminalRef.current;
           if (!terminal) {
@@ -245,8 +246,9 @@ const Terminal = memo(
           }
           terminal.options.theme = getTerminalTheme({ cursor: '#00000000' });
         },
-      };
-    }, []);
+      }),
+      [],
+    );
 
     return (
       <div className="overflow-hidden rounded-lg border bg-bolt-elements-terminals-background font-mono text-sm text-content-primary">

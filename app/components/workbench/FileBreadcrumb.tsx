@@ -1,15 +1,15 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { memo, useEffect, useRef, useState } from 'react';
-import type { FileMap } from 'chef-agent/types';
+import type { FileMap } from 'agentstacks-agent/types';
 import { classNames } from '~/utils/classNames';
-import { WORK_DIR } from 'chef-agent/constants';
+import { WORK_DIR } from 'agentstacks-agent/constants';
 import { cubicEasingFn } from '~/utils/easings';
-import { renderLogger } from 'chef-agent/utils/logger';
+import { renderLogger } from 'agentstacks-agent/utils/logger';
 import { FileTree } from './FileTree';
 import { FileIcon, ChevronRightIcon } from '@radix-ui/react-icons';
 
-const WORK_DIR_REGEX = new RegExp(`^${WORK_DIR.split('/').slice(0, -1).join('/').replaceAll('/', '\\/')}/`);
+const WORK_DIR_REGEX = new RegExp(`^${WORK_DIR.split('/').slice(0, -1).join('/').replaceAll('/', '\/')}/`);
 
 interface FileBreadcrumbProps {
   files?: FileMap;

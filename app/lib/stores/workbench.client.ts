@@ -1,31 +1,31 @@
 import { atom, map, type ReadableAtom, type WritableAtom } from 'nanostores';
-import type { EditorDocument, ScrollPosition } from 'chef-agent/types';
+import type { EditorDocument, ScrollPosition } from 'agentstacks-agent/types';
 import { ActionRunner } from '~/lib/runtime/action-runner';
-import type { ActionCallbackData, ArtifactCallbackData } from 'chef-agent/message-parser';
+import type { ActionCallbackData, ArtifactCallbackData } from 'agentstacks-agent/message-parser';
 import { webcontainer } from '~/lib/webcontainer';
 import type { ITerminal, TerminalInitializationOptions } from '~/types/terminal';
-import { unreachable } from 'chef-agent/utils/unreachable';
+import { unreachable } from 'agentstacks-agent/utils/unreachable';
 import { EditorStore } from './editor';
 import { FilesStore } from './files';
-import type { FileMap } from 'chef-agent/types';
-import type { AbsolutePath } from 'chef-agent/utils/workDir';
-import { getAbsolutePath, getRelativePath } from 'chef-agent/utils/workDir';
+import type { FileMap } from 'agentstacks-agent/types';
+import type { AbsolutePath } from 'agentstacks-agent/utils/workDir';
+import { getAbsolutePath, getRelativePath } from 'agentstacks-agent/utils/workDir';
 import { PreviewsStore } from './previews';
 import { TerminalStore } from './terminal';
 import JSZip from 'jszip';
 import fileSaver from 'file-saver';
-import { path } from 'chef-agent/utils/path';
+import { path } from 'agentstacks-agent/utils/path';
 import { description } from './description';
 import { createSampler } from '~/utils/sampler';
 import type { ActionAlert } from '~/types/actions';
 import type { WebContainer } from '@webcontainer/api';
 import { withResolvers } from '~/utils/promises';
 import type { Artifacts } from './artifacts';
-import { WORK_DIR } from 'chef-agent/constants';
-import { parsePartId, type PartId, type MessageId } from 'chef-agent/partId.js';
+import { WORK_DIR } from 'agentstacks-agent/constants';
+import { parsePartId, type PartId, type MessageId } from 'agentstacks-agent/partId.js';
 import { generateReadmeContent } from '~/lib/download/readmeContent';
 import { setupMjsContent } from '~/lib/download/setupMjsContent';
-import type { ConvexProject } from 'chef-agent/types';
+import type { ConvexProject } from 'agentstacks-agent/types';
 import { cursorRulesContent } from '~/lib/download/cursorRulesContent';
 import type { ConvexToolName } from '~/lib/common/types';
 
@@ -585,12 +585,12 @@ export class WorkbenchStore {
       }
     }
 
-    // Add a README.md file specific to Chef here, but don't clobber an existing one
+    // Add a README.md file specific to AgentStacks here, but don't clobber an existing one
     const readmeContent = generateReadmeContent(
       description.value ?? 'project',
       args.convexProject?.deploymentName ?? null,
     );
-    const readmePath = hasReadme ? `CHEF_README.md` : 'README.md';
+    const readmePath = hasReadme ? `AGENTSTACKS_README.md` : 'README.md';
     zip.file(readmePath, readmeContent);
     if (!hasSetupMjs) {
       zip.file('setup.mjs', setupMjsContent);

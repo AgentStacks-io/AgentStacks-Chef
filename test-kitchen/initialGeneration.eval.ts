@@ -1,5 +1,5 @@
 import * as braintrust from 'braintrust';
-import { SUGGESTIONS } from 'chef-agent/constants.js';
+import { SUGGESTIONS } from 'agentstacks-agent/constants.js';
 import { mkdtempSync } from 'fs';
 import path from 'path';
 import os from 'os';
@@ -12,7 +12,7 @@ import { chefScorer } from './chefScorer.js';
 import type { ChefModel } from './types.js';
 import * as net from 'net';
 
-const CHEF_PROJECT = 'chef';
+const AGENTSTACKS_PROJECT = 'agentstacks';
 
 function chefEval(model: ChefModel) {
   const experimentName = `${CHEF_PROJECT}-${model.name}`;
@@ -21,7 +21,7 @@ function chefEval(model: ChefModel) {
     outputDir = mkdtempSync(path.join(os.tmpdir(), 'chef-eval'));
   }
   const environment = process.env.ENVIRONMENT ?? 'dev';
-  return braintrust.Eval(CHEF_PROJECT, {
+  return AGENTSTACKS_PROJECT {
     experimentName,
     data: SUGGESTIONS.map((s) => ({ input: s.prompt })),
     task: (input) => chefTask(model, outputDir, input),

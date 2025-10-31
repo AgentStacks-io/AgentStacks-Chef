@@ -1,5 +1,5 @@
 import { type ActionFunctionArgs } from '@vercel/remix';
-import { createScopedLogger } from 'chef-agent/utils/logger';
+import { createScopedLogger } from 'agentstacks-agent/utils/logger';
 import { convexAgent } from '~/lib/.server/llm/convex-agent';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { BatchSpanProcessor, WebTracerProvider } from '@opentelemetry/sdk-trace-web';
@@ -8,7 +8,7 @@ import { checkTokenUsage, recordUsage } from '~/lib/.server/usage';
 import { disabledText, noTokensText } from '~/lib/convexUsage';
 import type { ModelProvider } from '~/lib/.server/llm/provider';
 import { getEnv } from '~/lib/.server/env';
-import type { PromptCharacterCounts } from 'chef-agent/ChatContextManager';
+import type { PromptCharacterCounts } from 'agentstacks-agent/ChatContextManager';
 
 type Messages = Message[];
 

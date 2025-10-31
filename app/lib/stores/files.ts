@@ -2,15 +2,15 @@ import type { WebContainer, PathWatcherEvent } from '@webcontainer/api';
 import { getEncoding } from 'istextorbinary';
 import { map, type MapStore } from 'nanostores';
 import { Buffer } from 'node:buffer';
-import { path } from 'chef-agent/utils/path';
+import { path } from 'agentstacks-agent/utils/path';
 import { bufferWatchEvents } from '~/utils/buffer';
-import { WORK_DIR } from 'chef-agent/constants.js';
+import { WORK_DIR } from 'agentstacks-agent/constants.js';
 import { computeFileModifications } from '~/utils/diff';
-import { createScopedLogger } from 'chef-agent/utils/logger';
-import { unreachable } from 'chef-agent/utils/unreachable';
+import { createScopedLogger } from 'agentstacks-agent/utils/logger';
+import { unreachable } from 'agentstacks-agent/utils/unreachable';
 import { incrementFileUpdateCounter } from './fileUpdateCounter';
-import { getAbsolutePath, type AbsolutePath } from 'chef-agent/utils/workDir';
-import type { File, FileMap } from 'chef-agent/types';
+import { getAbsolutePath, type AbsolutePath } from 'agentstacks-agent/utils/workDir';
+import type { File, FileMap } from 'agentstacks-agent/types';
 
 const logger = createScopedLogger('FilesStore');
 
@@ -176,7 +176,7 @@ export class FilesStore {
 
     for (const { type, path, buffer } of watchEvents) {
       // remove any trailing slashes
-      const sanitizedPath = path.replace(/\/+$/g, '');
+      const sanitizedPath = path.replace(///+\$/g, '');
       incrementFileUpdateCounter(sanitizedPath);
 
       switch (type) {

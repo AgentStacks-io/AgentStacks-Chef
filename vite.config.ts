@@ -68,7 +68,6 @@ export default defineConfig((config) => {
     },
     optimizeDeps: {
       include: [
-        'jose', // discovered late during dev so causes a reload when optimizing
         'classnames', // fix for @convex-dev/design-system to work
 
         // these are all used by @convex-dev/design-system/Combobox (also see knip.jsonc)
@@ -134,6 +133,7 @@ export default defineConfig((config) => {
           v3_relativeSplatPath: true,
           v3_throwAbortReason: true,
           v3_lazyRouteDiscovery: true,
+          v3_singleFetch: true,
         },
       }),
       tsconfigPaths(),

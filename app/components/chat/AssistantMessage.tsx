@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { Markdown } from './Markdown';
 import type { Message } from 'ai';
 import { ToolCall } from './ToolCall';
-import { makePartId, type PartId } from 'chef-agent/partId.js';
+import { makePartId, type PartId } from 'agentstacks-agent/partId.js';
 import { ExclamationTriangleIcon, DotFilledIcon } from '@radix-ui/react-icons';
 import { parseAnnotations, type ProviderType, type Usage, type UsageAnnotation } from '~/lib/common/annotations';
 import { useLaunchDarkly } from '~/lib/hooks/useLaunchDarkly';
@@ -109,7 +109,7 @@ function displayModelAndUsage({
   // Note: These numbers are the LLM-reported tokens, not Chef tokens (i.e. not
   // what we use to bill users). This attempts to take into account the logic where
   // we don't charge for tokens produced from failed tool calls. This should
-  // probably be re-worked to use Chef tokens.
+  // probably be re-worked to use AgentStacks tokens.
 
   const usageDisplay = usageAnnotation
     ? displayUsage(usageAnnotation, model?.provider ?? 'Unknown', showUsageAnnotations)
@@ -126,7 +126,7 @@ function displayModelAndUsage({
   return modelDisplay ?? usageDisplay;
 }
 
-function displayChefTokenNumber(num: number) {
+function displayAgentStacksTokenNumber(num: number) {
   if (num >= 1_000_000) {
     return `${(num / 1_000_000).toFixed(1)}M`;
   } else if (num >= 1_000) {
@@ -143,7 +143,7 @@ function displayUsage(usageAnnotation: UsageAnnotation, provider: ProviderType, 
   const { chefTokens, breakdown } = calculateChefTokens(usage, provider);
   return (
     <div className="text-xs text-content-secondary">
-      Chef Tokens: {displayChefTokenNumber(chefTokens)}
+      AgentStacks Tokens: {displayAgentStacksTokenNumber(chefTokens)}
       {showUsageAnnotations ? `, ${displayBreakdownForSingleAnnotation(breakdown)}` : ''}
     </div>
   );
@@ -152,19 +152,19 @@ function displayUsage(usageAnnotation: UsageAnnotation, provider: ProviderType, 
 function displayBreakdownForSingleAnnotation(breakdown: ChefTokenBreakdown) {
   // A single annotation should always have a single provider.
   if (breakdown.completionTokens.anthropic > 0) {
-    return `${displayChefTokenNumber(breakdown.promptTokens.anthropic.uncached)} uncached, ${displayChefTokenNumber(breakdown.promptTokens.anthropic.cached)} cached, ${displayChefTokenNumber(breakdown.completionTokens.anthropic)} completion`;
+    return `${displayAgentStacksTokenNumber(breakdown.promptTokens.anthropic.uncached)} uncached, ${displayAgentStacksTokenNumber(breakdown.promptTokens.anthropic.cached)} cached, ${displayAgentStacksTokenNumber(breakdown.completionTokens.anthropic)} completion`;
   }
   if (breakdown.completionTokens.openai > 0) {
-    return `${displayChefTokenNumber(breakdown.promptTokens.openai.uncached)} uncached, ${displayChefTokenNumber(breakdown.promptTokens.openai.cached)} cached, ${displayChefTokenNumber(breakdown.completionTokens.openai)} completion`;
+    return `${displayAgentStacksTokenNumber(breakdown.promptTokens.openai.uncached)} uncached, ${displayAgentStacksTokenNumber(breakdown.promptTokens.openai.cached)} cached, ${displayAgentStacksTokenNumber(breakdown.completionTokens.openai)} completion`;
   }
   if (breakdown.completionTokens.xai > 0) {
-    return `${displayChefTokenNumber(breakdown.promptTokens.xai.uncached)} uncached, ${displayChefTokenNumber(breakdown.promptTokens.xai.cached)} cached, ${displayChefTokenNumber(breakdown.completionTokens.xai)} completion`;
+    return `${displayAgentStacksTokenNumber(breakdown.promptTokens.xai.uncached)} uncached, ${displayAgentStacksTokenNumber(breakdown.promptTokens.xai.cached)} cached, ${displayAgentStacksTokenNumber(breakdown.completionTokens.xai)} completion`;
   }
   if (breakdown.completionTokens.google > 0) {
-    return `${displayChefTokenNumber(breakdown.promptTokens.google.uncached)} uncached, ${displayChefTokenNumber(breakdown.promptTokens.google.cached)} cached, ${displayChefTokenNumber(breakdown.completionTokens.google)} completion`;
+    return `${displayAgentStacksTokenNumber(breakdown.promptTokens.google.uncached)} uncached, ${displayAgentStacksTokenNumber(breakdown.promptTokens.google.cached)} cached, ${displayAgentStacksTokenNumber(breakdown.completionTokens.google)} completion`;
   }
   if (breakdown.completionTokens.bedrock > 0) {
-    return `${displayChefTokenNumber(breakdown.promptTokens.bedrock.uncached)} uncached, ${displayChefTokenNumber(breakdown.promptTokens.bedrock.cached)} cached, ${displayChefTokenNumber(breakdown.completionTokens.bedrock)} completion`;
+    return `${displayAgentStacksTokenNumber(breakdown.promptTokens.bedrock.uncached)} uncached, ${displayAgentStacksTokenNumber(breakdown.promptTokens.bedrock.cached)} cached, ${displayAgentStacksTokenNumber(breakdown.completionTokens.bedrock)} completion`;
   }
   return 'unknown';
 }

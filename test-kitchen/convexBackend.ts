@@ -5,10 +5,10 @@ import os from 'os';
 import JSZip from 'jszip';
 import portfinder from 'portfinder';
 import { ChildProcess, spawn } from 'child_process';
-import type { ConvexProject } from 'chef-agent/types.js';
-import { cleanConvexOutput } from 'chef-agent/utils/shell.js';
+import type { ConvexProject } from 'agentstacks-agent';
+import { cleanConvexOutput } from 'agentstacks-agent/utils/shell.js';
 import { execFile } from './utils.js';
-import { logger } from 'chef-agent/utils/logger.js';
+import { logger } from 'agentstacks-agent/utils/logger.js';
 import { wrapTraced } from 'braintrust';
 
 const instance_name = 'carnitas';

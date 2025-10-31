@@ -8,20 +8,20 @@ import type { ConvexReactClient } from 'convex/react';
 import { useConvex } from 'convex/react';
 import { decompressWithLz4 } from '~/lib/compression';
 import { streamOutput } from '~/utils/process';
-import { cleanTerminalOutput } from 'chef-agent/utils/shell';
+import { cleanTerminalOutput } from 'agentstacks-agent/utils/shell';
 import { toast } from 'sonner';
 import { waitForConvexProjectConnection } from '~/lib/stores/convexProject';
-import type { ConvexProject } from 'chef-agent/types';
+import type { ConvexProject } from 'agentstacks-agent/types';
 import type { WebContainer } from '@webcontainer/api';
-import { queryEnvVariableWithRetries, setEnvVariablesWithRetries } from 'chef-agent/convexEnvVariables';
+import { queryEnvVariableWithRetries, setEnvVariablesWithRetries } from 'agentstacks-agent/convexEnvVariables';
 import { getConvexSiteUrl } from '~/lib/convexSiteUrl';
 import { workbenchStore } from '~/lib/stores/workbench.client';
-import { initializeConvexAuth } from 'chef-agent/convexAuth';
+import { initializeConvexAuth } from 'agentstacks-agent/convexAuth';
 import { appendEnvVarIfNotSet } from '~/utils/envFileUtils';
 import { getFileUpdateCounter } from '~/lib/stores/fileUpdateCounter';
 import { chatSyncState } from './chatSyncState';
 import { FILE_EVENTS_DEBOUNCE_MS } from '~/lib/stores/files';
-import { setChefDebugProperty } from 'chef-agent/utils/chefDebug';
+import { setChefDebugProperty } from 'agentstacks-agent/utils/chefDebug';
 
 const TEMPLATE_URL = '/template-snapshot-63fbe575.bin';
 
@@ -33,7 +33,7 @@ export function useNewChatContainerSetup() {
         await waitForBootStepCompleted(ContainerBootState.STARTING);
         await setupContainer(convex, { snapshotUrl: TEMPLATE_URL, allowNpmInstallFailure: false });
       } catch (error: any) {
-        toast.error('Failed to setup Chef environment. Try reloading the page.');
+        toast.error('Failed to setup AgentStacks environment. Try reloading the page.');
         setContainerBootState(ContainerBootState.ERROR, error);
       }
     };
@@ -61,7 +61,7 @@ export function useExistingChatContainerSetup(loadedChatId: string | undefined) 
         }
         await setupContainer(convex, { snapshotUrl, allowNpmInstallFailure: true });
       } catch (error: any) {
-        toast.error('Failed to setup Chef environment. Try reloading the page.');
+        toast.error('Failed to setup AgentStacks environment. Try reloading the page.');
         setContainerBootState(ContainerBootState.ERROR, error);
       }
     };
@@ -96,7 +96,7 @@ async function setupContainer(
 
   if (exitCode !== 0) {
     if (options.allowNpmInstallFailure) {
-      toast.error(`Failed to install dependencies. Fix your package.json and tell Chef to redeploy.`, {
+      toast.error(`Failed to install dependencies. Fix your package.json and tell AgentStacks to redeploy.`, {
         duration: Infinity,
       });
       console.error(`npm install failed with exit code ${exitCode}: ${output}`);
@@ -105,7 +105,7 @@ async function setupContainer(
     }
   }
 
-  setContainerBootState(ContainerBootState.SETTING_UP_CONVEX_PROJECT);
+  setContainerBootState(ContainerBootState.SETTING_UP_CONvex_PROJECT);
   const convexProject = await waitForConvexProjectConnection();
 
   setContainerBootState(ContainerBootState.SETTING_UP_CONVEX_ENV_VARS);

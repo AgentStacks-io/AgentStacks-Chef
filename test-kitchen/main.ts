@@ -2,7 +2,7 @@ import { anthropic } from '@ai-sdk/anthropic';
 import { chefTask } from './chefTask.js';
 import { ChefModel } from './types.js';
 import { mkdirSync } from 'fs';
-import { chefSetLogLevel } from 'chef-agent/utils/logger.js';
+import { chefSetLogLevel } from 'agentstacks-agent/utils/logger.js';
 
 chefSetLogLevel('info');
 
